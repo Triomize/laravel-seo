@@ -24,8 +24,8 @@ class IndexNowCommand extends Command
         if ($this->option('generate-key')) {
             $key = IndexNowClient::generateKey();
             $this->line($key);
-            $this->components->info("Add to .env:  TRIOMIZE_INDEXNOW_ENABLED=true  TRIOMIZE_INDEXNOW_KEY={$key}");
-            $this->components->info("The key file is then served at /{$key}.txt automatically.");
+            $this->info("Add to .env:  TRIOMIZE_INDEXNOW_ENABLED=true  TRIOMIZE_INDEXNOW_KEY={$key}");
+            $this->info("The key file is then served at /{$key}.txt automatically.");
 
             return self::SUCCESS;
         }
@@ -36,7 +36,7 @@ class IndexNowCommand extends Command
             try {
                 $xml = Http::timeout(15)->get((string) $sitemap)->throw()->body();
             } catch (Throwable $e) {
-                $this->components->error('Could not read sitemap: ' . $e->getMessage());
+                $this->error('Could not read sitemap: ' . $e->getMessage());
 
                 return self::FAILURE;
             }
@@ -46,7 +46,7 @@ class IndexNowCommand extends Command
         }
 
         if ($urls === []) {
-            $this->components->error('Give at least one URL, or use --sitemap.');
+            $this->error('Give at least one URL, or use --sitemap.');
 
             return self::FAILURE;
         }
@@ -54,14 +54,14 @@ class IndexNowCommand extends Command
         try {
             $result = $triomize->indexNow()->submit($urls);
         } catch (Throwable $e) {
-            $this->components->error($e->getMessage());
+            $this->error($e->getMessage());
 
             return self::FAILURE;
         }
 
         $result['ok']
-            ? $this->components->info("Submitted {$result['submitted']} URL(s) (HTTP {$result['status']}).")
-            : $this->components->error("IndexNow responded with HTTP {$result['status']}.");
+            ? $this->info("Submitted {$result['submitted']} URL(s) (HTTP {$result['status']}).")
+            : $this->error("IndexNow responded with HTTP {$result['status']}.");
 
         return $result['ok'] ? self::SUCCESS : self::FAILURE;
     }

@@ -23,7 +23,7 @@ abstract class TestCase extends Orchestra
         return ['Triomize' => Triomize::class];
     }
 
-    protected function defineEnvironment($app): void
+    protected function getEnvironmentSetUp($app): void
     {
         $app['config']->set('database.default', 'testing');
         $app['config']->set('app.url', 'https://example.test');
@@ -33,8 +33,10 @@ abstract class TestCase extends Orchestra
         ]);
     }
 
-    protected function defineDatabaseMigrations(): void
+    protected function setUp(): void
     {
+        parent::setUp();
+
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');

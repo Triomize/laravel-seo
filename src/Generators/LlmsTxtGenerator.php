@@ -50,7 +50,7 @@ final class LlmsTxtGenerator
                 continue;
             }
 
-            $lines[] = '## ' . ($section['title'] ?? Str::headline(class_basename($section['model'])));
+            $lines[] = '## ' . ($section['title'] ?? ucwords(str_replace('_', ' ', Str::snake(class_basename($section['model'])))));
             array_push($lines, ...$entries);
             $lines[] = '';
         }

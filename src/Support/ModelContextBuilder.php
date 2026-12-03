@@ -58,7 +58,7 @@ final class ModelContextBuilder
         $site = $this->config['site'] ?? [];
 
         $raw = (string) $this->pick($model, $map, 'content', '');
-        $html = ($map['content_format'] ?? 'html') === 'markdown' ? (string) Str::markdown($raw) : $raw;
+        $html = ($map['content_format'] ?? 'html') === 'markdown' ? $this->markdown($raw) : $raw;
 
         $slug = (string) $this->pick($model, $map, 'slug', '');
         $heading = (string) $this->pick($model, $map, 'page_title', '');
@@ -133,6 +133,26 @@ final class ModelContextBuilder
             'date' => $date?->format('Y-m-d'),
             'noindex' => (bool) ($custom['noindex'] ?? $this->pick($model, $map, 'noindex', false)),
         ];
+    }
+
+    /**
+     * Str::markdown() only exists from Laravel 9; fall back to league/commonmark directly (Laravel 8).
+     */
+    private function markdown(string $markdown): string
+    {
+        if (method_exists(Str::class, 'markdown')) {
+            return (string) Str::markdown($markdown);
+        }
+
+        if (class_exists(\League\CommonMark\CommonMarkConverter::class)) {
+            $converter = new \League\CommonMark\CommonMarkConverter();
+
+            return (string) (method_exists($converter, 'convert') && ! method_exists($converter, 'convertToHtml')
+                ? $converter->convert($markdown)
+                : $converter->convertToHtml($markdown));
+        }
+
+        throw new \RuntimeException('content_format "markdown" needs league/commonmark. Run: composer require league/commonmark');
     }
 
     public function siteUrl(): string

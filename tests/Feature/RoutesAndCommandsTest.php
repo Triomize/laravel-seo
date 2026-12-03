@@ -9,9 +9,9 @@ use Triomize\LaravelSeo\Tests\TestCase;
 
 class RoutesAndCommandsTest extends TestCase
 {
-    protected function defineEnvironment($app): void
+    protected function getEnvironmentSetUp($app): void
     {
-        parent::defineEnvironment($app);
+        parent::getEnvironmentSetUp($app);
 
         $app['config']->set('triomize.indexnow.enabled', true);
         $app['config']->set('triomize.indexnow.key', 'abcdef1234567890abcdef1234567890');
@@ -45,7 +45,7 @@ class RoutesAndCommandsTest extends TestCase
     {
         Http::fake(['api.indexnow.org/*' => Http::response('', 200)]);
 
-        $this->artisan('triomize:indexnow', ['urls' => ['https://example.test/a']])->assertSuccessful();
+        $this->artisan('triomize:indexnow', ['urls' => ['https://example.test/a']])->assertExitCode(0);
 
         Http::assertSent(fn ($request) => $request['host'] === 'example.test'
             && $request['key'] === 'abcdef1234567890abcdef1234567890'
@@ -62,7 +62,7 @@ class RoutesAndCommandsTest extends TestCase
         ]);
 
         $this->artisan('triomize:audit', ['url' => 'https://example.test/geo', '--keyword' => 'geo', '--json' => true])
-            ->assertSuccessful();
+            ->assertExitCode(0);
     }
 
     public function test_blade_panel_renders_stored_scores(): void
@@ -70,10 +70,14 @@ class RoutesAndCommandsTest extends TestCase
         $post = $this->makePost();
         $post->analyzeSeo();
 
-        $html = $this->blade('<x-triomize::score-panel :model="$post" />', ['post' => $post]);
+        if (! method_exists($this->app['blade.compiler'], 'render')) {
+            $this->markTestSkipped('Blade::render() needs a newer Laravel 8 release.');
+        }
 
-        $html->assertSee('Triomize score', false);
-        $html->assertSee('data-tmz-tab="seo"', false);
+        $html = $this->app['blade.compiler']->render('<x-triomize::score-panel :model="$post" />', ['post' => $post]);
+
+        $this->assertStringContainsString('Triomize score', $html);
+        $this->assertStringContainsString('data-tmz-tab="seo"', $html);
     }
 
     public function test_reanalyze_endpoint_is_not_registered_by_default(): void

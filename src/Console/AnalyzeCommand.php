@@ -22,7 +22,7 @@ class AnalyzeCommand extends Command
         $class = ltrim((string) $this->argument('model'), '\\');
 
         if (! is_subclass_of($class, Model::class)) {
-            $this->components->error("[{$class}] is not an Eloquent model.");
+            $this->error("[{$class}] is not an Eloquent model.");
 
             return self::FAILURE;
         }
@@ -44,8 +44,9 @@ class AnalyzeCommand extends Command
         });
 
         $bar->finish();
-        $this->newLine(2);
-        $this->components->info('Done.');
+        $this->line('');
+        $this->line('');
+        $this->info('Done.');
 
         return self::SUCCESS;
     }

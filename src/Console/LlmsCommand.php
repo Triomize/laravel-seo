@@ -20,7 +20,7 @@ class LlmsCommand extends Command
 
         if ($this->option('write')) {
             file_put_contents(public_path('llms.txt'), $content);
-            $this->components->info('Wrote ' . public_path('llms.txt'));
+            $this->info('Wrote ' . public_path('llms.txt'));
 
             return self::SUCCESS;
         }

@@ -1,7 +1,19 @@
 {
     "name": "triomize/laravel-seo",
     "description": "SEO, AEO and GEO content scoring for any Eloquent model: 47 local checks, schema.org JSON-LD, llms.txt, robots.txt analysis and IndexNow, with no external scoring service.",
-    "keywords": ["laravel", "seo", "aeo", "geo", "ai-search", "llms.txt", "schema", "json-ld", "indexnow", "content-analysis", "triomize"],
+    "keywords": [
+        "laravel",
+        "seo",
+        "aeo",
+        "geo",
+        "ai-search",
+        "llms.txt",
+        "schema",
+        "json-ld",
+        "indexnow",
+        "content-analysis",
+        "triomize"
+    ],
     "type": "library",
     "license": "GPL-2.0-or-later",
     "homepage": "https://triomize.com",
@@ -16,22 +28,22 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.1",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "illuminate/console": "^10.0|^11.0|^12.0",
-        "illuminate/contracts": "^10.0|^11.0|^12.0",
-        "illuminate/database": "^10.0|^11.0|^12.0",
-        "illuminate/http": "^10.0|^11.0|^12.0",
-        "illuminate/queue": "^10.0|^11.0|^12.0",
-        "illuminate/routing": "^10.0|^11.0|^12.0",
-        "illuminate/support": "^10.0|^11.0|^12.0",
-        "illuminate/view": "^10.0|^11.0|^12.0"
+        "illuminate/console": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/contracts": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/database": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/http": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/queue": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/routing": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/support": "^8.37|^9.0|^10.0|^11.0|^12.0",
+        "illuminate/view": "^8.37|^9.0|^10.0|^11.0|^12.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^8.0|^9.0|^10.0",
-        "phpunit/phpunit": "^10.5|^11.0"
+        "orchestra/testbench": "^6.23|^7.0|^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^9.5|^10.5|^11.0"
     },
     "autoload": {
         "psr-4": {

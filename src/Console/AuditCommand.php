@@ -36,7 +36,7 @@ class AuditCommand extends Command
                 trusted: true,
             );
         } catch (Throwable $e) {
-            $this->components->error($e->getMessage());
+            $this->error($e->getMessage());
 
             return self::FAILURE;
         }
@@ -66,9 +66,9 @@ class AuditCommand extends Command
      */
     private function render(array $matrices, int $words, int $average, array $thresholds): void
     {
-        $this->newLine();
+        $this->line('');
         $this->line("  <options=bold>Triomize audit</>  ({$words} words)");
-        $this->newLine();
+        $this->line('');
 
         foreach ($matrices as $key => $matrix) {
             $color = match ($matrix->grade($thresholds)) {
@@ -81,7 +81,7 @@ class AuditCommand extends Command
             $this->line(sprintf('  <fg=%s;options=bold>%-4s %3d / 100</>%s  <fg=gray>%d checks</>', $color, strtoupper($key), $matrix->score, $note, $matrix->scoredCheckCount()));
         }
 
-        $this->newLine();
+        $this->line('');
 
         foreach ($matrices as $key => $matrix) {
             $rows = [];
@@ -110,6 +110,6 @@ class AuditCommand extends Command
         }
 
         $this->line("  Average: <options=bold>{$average}</>");
-        $this->newLine();
+        $this->line('');
     }
 }

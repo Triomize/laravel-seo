@@ -7,7 +7,12 @@ SEO, **AEO** (answer-engine) and **GEO** (generative-engine) scoring for any Elo
 - **Framework-free engine.** The analyzers take a plain `AnalysisContext` object and never touch the database, the HTTP layer or the container, so you can use `Triomize\LaravelSeo\Engine` in any PHP project.
 - **No Tailwind clashes.** The score panel ships ~2 KB of vanilla CSS (every selector is `.tmz-*`) and ~1 KB of vanilla JS.
 
-Requires PHP 8.2+ and Laravel 10, 11 or 12.
+| | |
+|---|---|
+| **PHP** | 8.1 or newer |
+| **Laravel** | 8.37+, 9, 10, 11, 12 |
+
+Laravel 8 and 9 no longer receive security fixes from the Laravel team. The package supports them so existing apps can use it, but plan an upgrade. Laravel 8 itself officially supports PHP up to 8.1.
 
 ## Installation
 
@@ -229,7 +234,7 @@ Fields you don't know (`hasViewport`, `sitemapAvailable`, `robotsTxt` …) can s
 - Environment facts the plugin read from WordPress (theme viewport, sitemap, SEO plugins, author box) are now explicit inputs, or auto-detected when auditing a URL.
 - The robots.txt loopback request is gone: it is read from a file by default, or fetched and cached.
 - Data lives in one polymorphic table instead of `wp_postmeta`.
-- Markdown content is supported through `content_format`.
+- Markdown content is supported through `content_format` (on Laravel 8 this needs `league/commonmark`).
 
 ## Deployment notes
 
